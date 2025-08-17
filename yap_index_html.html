@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YAP-Suite Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 YAP-Suite Dashboard</h1>
+            <p>Rock 5B+ Control Panel | 192.168.4.1:8080</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-button active" data-tab="home">🏠 Home</button>
+            <button class="tab-button" data-tab="calculator">📊 Calculator</button>
+            <button class="tab-button" data-tab="videos">🎬 Videos</button>
+            <button class="tab-button" data-tab="tests">🔧 Tests</button>
+        </div>
+        
+        <!-- HOME TAB -->
+        <div id="home" class="tab-content active">
+            <h2>Welcome to YAP-Suite Dashboard</h2>
+            <div class="grid">
+                <div class="result-box">
+                    <h4>System Status</h4>
+                    <p>Hotspot: <span class="success">Rock5B-Hotspot Active</span></p>
+                    <p>Web Server: <span class="success">Online (Port 8080)</span></p>
+                    <p>Device: <span class="success">Rock 5B+ (192.168.4.1)</span></p>
+                    <p>Time: <span id="currentTime"></span></p>
+                </div>
+                <div class="result-box">
+                    <h4>Quick Actions</h4>
+                    <button id="quickTest" class="btn">🔍 Test Connection</button>
+                    <button id="quickStatus" class="btn secondary">📋 System Status</button>
+                </div>
+            </div>
+            <div id="quickResults"></div>
+        </div>
+        
+        <!-- CALCULATOR TAB -->
+        <div id="calculator" class="tab-content">
+            <h2>Frame Rate Bandwidth Calculator</h2>
+            <div class="grid">
+                <div>
+                    <div class="input-group">
+                        <label for="fps">Frames Per Second (FPS):</label>
+                        <input type="number" id="fps" min="1" max="240" value="50" placeholder="Enter FPS">
+                    </div>
+                    <div class="input-group">
+                        <label for="framesize">Frame Size (MB):</label>
+                        <input type="number" id="framesize" step="0.001" min="0.001" value="1" placeholder="Enter frame size in MB">
+                    </div>
+                    <button id="calculateBtn" class="btn">📊 Calculate Bandwidth</button>
+                    <br>
+                    <button id="preset1" class="btn secondary">50fps × 1MB</button>
+                    <button id="preset2" class="btn secondary">30fps × 0.5MB</button>
+                </div>
+            </div>
+            <div id="calcResults"></div>
+        </div>
+        
+        <!-- VIDEOS TAB -->
+        <div id="videos" class="tab-content">
+            <h2>Video Library</h2>
+            <button id="loadVideos" class="btn">📁 Load Videos</button>
+            <video id="videoPlayer" controls>
+                Your browser does not support the video tag.
+            </video>
+            <div id="videoLibrary"></div>
+        </div>
+        
+        <!-- TESTS TAB -->
+        <div id="tests" class="tab-content">
+            <h2>Network & System Tests</h2>
+            <div class="grid">
+                <div>
+                    <h4>Network Tests</h4>
+                    <button id="speedTest" class="btn">⚡ Speed Test</button>
+                    <button id="latencyTest" class="btn">🏓 Latency Test</button>
+                    <button id="apiTest" class="btn">🔌 API Test</button>
+                </div>
+                <div>
+                    <h4>System Tests</h4>
+                    <button id="deviceInfo" class="btn secondary">📱 Device Info</button>
+                    <button id="allTests" class="btn secondary">🔄 Run All Tests</button>
+                </div>
+            </div>
+            <div id="testResults"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
